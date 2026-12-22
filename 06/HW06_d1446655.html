@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<!-- 宣告 HTML5 文件型態，確保瀏覽器以標準模式解析 -->
+<html lang="zh-Hant">
+<!-- lang="zh-Hant" 標示繁體中文語系，利於搜尋引擎與無障礙判讀 -->
+
+<head>
+    <!-- UTF-8 編碼避免繁體中文與標點亂碼 -->
+    <meta charset="UTF-8">
+    <!-- viewport 設定行動裝置寬度與縮放比例 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- description 供搜尋引擎摘要與分享卡片使用 -->
+    <meta name="description" content="台中公園一頁式報導（HW06 CSS 美化版），涵蓋歷史沿革、散步動線、景點比較表、照片、YouTube 影片與 Google 地圖。">
+    <!-- author 標示作者姓名與學號 -->
+    <meta name="author" content="嚴文崧 (d1446655)">
+    <!-- robots 允許搜尋引擎索引與追蹤連結 -->
+    <meta name="robots" content="index, follow">
+    <!-- Open Graph 分享資訊（尚未正式綁定專屬公開網址前，不填入虛構 canonical / og:url） -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="HW06_d1446655｜台中公園一頁式報導">
+    <meta property="og:description" content="百年城市綠洲台中公園的歷史、散步順序、比較表、照片、影片與地圖導覽。">
+    <meta property="og:image" content="taichung-park.jpg">
+    <meta property="og:image:alt" content="台中公園湖畔與綠意景觀照片">
+    <title>HW06_d1446655｜台中公園一頁式報導</title>
+
+    <!-- 方法二：集中撰寫整頁共用樣式（不使用外部 CSS、@import、CSS 框架或 !important） -->
+    <style>
+        /* 元素選擇器：設定全頁底色、字型、行高與外距歸零 */
+        body {
+            margin: 0;
+            padding: 24px 16px;
+            background-color: #f4f6f3;
+            color: #1f2924;
+            font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+            line-height: 1.75;
+        }
+
+        /* 元素選擇器：設定主內容容器寬度與置中留白 */
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        /* 元素選擇器：獨立文章卡片外觀與內距 */
+        article {
+            background-color: #ffffff;
+            border: 1px solid #d5ddd6;
+            padding: 28px;
+        }
+
+        /* 元素選擇器：各章節上下間距與底部細線 */
+        section {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid #e3e8e3;
+        }
+
+        /* 元素選擇器：標題層次與主色系 */
+        h1 {
+            margin: 0 0 8px 0;
+            font-size: 1.85rem;
+            line-height: 1.3;
+            color: #1b4332;
+        }
+
+        h2 {
+            margin: 0 0 12px 0;
+            font-size: 1.35rem;
+            color: #245c49;
+        }
+
+        h3 {
+            margin: 18px 0 8px 0;
+            font-size: 1.1rem;
+            color: #2d3a33;
+        }
+
+        /* 元素選擇器：段落與分隔線 */
+        p {
+            margin: 0 0 12px 0;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #d5ddd6;
+            margin: 24px 0;
+        }
+
+        /* 類別選擇器：頁內導覽列排列與連結互動狀態 */
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 12px 0 0 0;
+        }
+
+        .nav-list li {
+            display: inline-block;
+            margin: 0 12px 8px 0;
+        }
+
+        a {
+            color: #1b4332;
+        }
+
+        a:hover,
+        a:focus-visible {
+            color: #0f291e;
+            background-color: #e6f0ea;
+            outline: 2px solid #245c49;
+            outline-offset: 2px;
+        }
+
+        /* 類別選擇器：有框比較表（取代舊式 border="1"） */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        .compare-table caption {
+            text-align: left;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #245c49;
+        }
+
+        .compare-table th,
+        .compare-table td {
+            border: 1px solid #9aa99f;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .compare-table thead th {
+            background-color: #e6f0ea;
+            color: #1b4332;
+        }
+
+        /* 類別選擇器：圖片與圖說框線 */
+        .media-figure {
+            margin: 16px 0;
+            padding: 12px;
+            background-color: #f9fbf9;
+            border: 1px solid #d5ddd6;
+        }
+
+        .media-figure img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .media-figure figcaption {
+            margin-top: 8px;
+            font-size: 0.92rem;
+            color: #42524a;
+        }
+
+        /* 類別選擇器：影片與地圖容器寬度限制（避免窄螢幕溢出） */
+        .video-box,
+        .map-box {
+            margin: 14px 0;
+            max-width: 100%;
+        }
+
+        .video-box iframe {
+            width: 100%;
+            max-width: 480px;
+            height: 270px;
+            border: 1px solid #c6d1c9;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            max-width: 480px;
+            height: 320px;
+            border: 1px solid #c6d1c9;
+        }
+
+        /* ID 選擇器：頁首區塊樣式 */
+        #site-header {
+            background-color: #ffffff;
+            border: 1px solid #d5ddd6;
+            border-left: 6px solid #245c49;
+            padding: 20px 24px;
+            margin: 0 auto 20px auto;
+            max-width: 860px;
+        }
+
+        /* ID 選擇器：補充提醒區塊（aside）背景與框線 */
+        #walk-aside {
+            background-color: #f2f6ec;
+            border: 1px solid #c7d4b8;
+            border-left: 5px solid #52796f;
+            padding: 16px 20px;
+            margin-top: 24px;
+        }
+
+        /* ID 選擇器：頁尾區塊樣式 */
+        #site-footer {
+            max-width: 860px;
+            margin: 20px auto 0 auto;
+            padding: 16px 20px;
+            background-color: #ffffff;
+            border: 1px solid #d5ddd6;
+            font-size: 0.92rem;
+            color: #42524a;
+        }
+
+        /* 窄螢幕微調留白與字級 */
+        @media (max-width: 600px) {
+            body {
+                padding: 12px 10px;
+            }
+
+            article,
+            #site-header,
+            #site-footer {
+                padding: 16px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 語意元素 1：header，放置報導主標題、副標、作者與頁內導覽 -->
+    <header id="site-header">
+        <h1 id="top">台中公園一頁式報導：百年城市綠洲的歷史與散步指南</h1>
+        <p>作者：嚴文崧（d1446655）｜整理日期：2026-12-22</p>
+
+        <!-- 語意元素 2：nav，使用唯一 id 錨點跳轉至各章節與補充提醒 -->
+        <nav aria-label="報導章節目錄">
+            <ul class="nav-list">
+                <li><a href="#intro">報導導覽與簡介</a></li>
+                <li><a href="#features">公園特色與散步順序</a></li>
+                <li><a href="#comparison">台中景點比較表</a></li>
+                <li><a href="#media">照片與影片報導</a></li>
+                <li><a href="#map-section">位置地圖</a></li>
+                <li><a href="#walk-aside">走讀補充提醒</a></li>
+                <li><a href="#sources">參考資料來源</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 語意元素 3：main，全頁唯一主內容容器 -->
+    <main>
+        <!-- 語意元素 4：article，可獨立閱讀的台中公園報導 -->
+        <article>
+            <!-- 方法一（行內樣式第 1 處）：以 mark 標示閱讀焦點並微調底色 -->
+            <p>本篇閱讀焦點：<mark style="background-color: #fff3b0; padding: 2px 6px;">百年湖心亭地標與市區慢步動線</mark></p>
+
+            <!-- 語意元素 5：section，簡介、歷史與特色 -->
+            <section id="intro">
+                <h2>一、簡介、歷史與特色</h2>
+                <p>
+                    台中公園位於臺中市中區核心地帶，是市區最具代表性的大型開放綠地之一。園區結合水景、拱橋、涼亭與林蔭步道，提供市民日常運動、休憩與親子散步的公共空間。
+                </p>
+                <p>
+                    追溯其歷史，台中公園啟用至今已逾百年，見證臺中都市發展與公共建設演變。園內保留多處具辨識度的地標建築，使自然景觀與地方記憶得以在同一場域中被看見。
+                </p>
+                <p>
+                    在空間特色上，湖心亭周邊視野開闊，搭配成熟樹冠層能有效調節微氣候；無論平日午後或假日早晨，都能感受到與鄰近交通樞紐截然不同的慢步調。
+                </p>
+            </section>
+
+            <!-- section：無序清單與有序清單 -->
+            <section id="features">
+                <h2>二、公園特色與散步順序</h2>
+
+                <!-- ul：無先後順序的特色項目 -->
+                <h3>園區特色（無序清單）</h3>
+                <ul>
+                    <li>百年地標建築與湖畔景觀兼具，辨識度高。</li>
+                    <li>步道動線平緩，適合全年齡層健走與慢跑。</li>
+                    <li>鄰近市區轉運與商圈，交通可及性佳。</li>
+                </ul>
+
+                <!-- ol：有先後動線的參觀順序 -->
+                <h3>建議散步順序（有序清單）</h3>
+                <!-- 方法一（行內樣式第 2 處）：強調散步提醒段落的文字色與左側縮排 -->
+                <p style="color: #245c49; padding-left: 12px;">
+                    <strong>提醒：</strong>以下散步順序為作者個人規劃之參考動線，請依當日天候調整。
+                </p>
+                <ol>
+                    <li>自主要入口進入，先熟悉園區動線與指標。</li>
+                    <li>沿湖畔步道繞行並於湖心亭周邊停留拍照。</li>
+                    <li>轉往林蔭休憩區稍作休息後折返出口。</li>
+                </ol>
+            </section>
+
+            <!-- section：景點比較表（已移除 border="1"，改由 CSS .compare-table 設定框線） -->
+            <section id="comparison">
+                <h2>三、台中景點比較表</h2>
+                <table class="compare-table">
+                    <caption>臺中市區代表性景點比較（資料列欄數一致）</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">景點名稱</th>
+                            <th scope="col">主要型態</th>
+                            <th scope="col">適合停留時間</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>台中公園</td>
+                            <td>歷史都會公園與湖景</td>
+                            <td>1～2 小時</td>
+                        </tr>
+                        <tr>
+                            <td>臺中驛鐵道文化園區</td>
+                            <td>鐵道文化保存與展演</td>
+                            <td>1.5～2.5 小時</td>
+                        </tr>
+                        <tr>
+                            <td>草悟道綠園道</td>
+                            <td>帶狀景觀步道與藝文街區</td>
+                            <td>1～3 小時</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- section：照片與 YouTube 影片 -->
+            <section id="media">
+                <h2>四、照片與影片報導</h2>
+
+                <!-- 語意元素 6：figure 與 figcaption 綁定照片及來源 -->
+                <figure class="media-figure">
+                    <img src="taichung-park.jpg"
+                         alt="台中公園湖畔與綠意景觀照片"
+                         width="480"
+                         height="320">
+                    <figcaption>
+                        圖：台中公園景觀示意｜圖片來源：
+                        <a href="https://www.taichung.gov.tw/" target="_blank" rel="noopener noreferrer">臺中市政府觀光旅遊網</a>
+                    </figcaption>
+                </figure>
+
+                <!-- YouTube 影片嵌入（使用 /embed/ 並保留一般 watch?v= 連結） -->
+                <div class="video-box">
+                    <h3>相關影片</h3>
+                    <iframe width="480"
+                            height="270"
+                            src="https://www.youtube.com/embed/MgXrBSpVzO8?si=ePDrP_VlKidyHN3p"
+                            title="台中公園相關影片"
+                            allowfullscreen></iframe>
+                    <p>
+                        一般影片連結：
+                        <a href="https://www.youtube.com/watch?v=MgXrBSpVzO8" target="_blank" rel="noopener noreferrer">
+                            在 YouTube 開啟台中公園影片
+                        </a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- section：Google 地圖嵌入、地址與一般地圖連結 -->
+            <section id="map-section">
+                <h2>五、位置地圖</h2>
+                <p>地址：臺中市北區雙十路一段 65 號（台中公園座標 24.144818, 120.68447）</p>
+                <div class="map-box">
+                    <!-- Google 地圖 iframe：移除 style="border:0;"，改由 CSS 控制框線與寬高 -->
+                    <iframe width="480"
+                            height="320"
+                            src="https://maps.google.com/maps?q=24.144818,120.68447&amp;z=16&amp;output=embed"
+                            title="台中公園位置地圖"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <p>
+                    一般地圖連結：
+                    <a href="https://maps.google.com/?q=24.144818,120.68447" target="_blank" rel="noopener noreferrer">
+                        在 Google 地圖開啟台中公園
+                    </a>
+                </p>
+            </section>
+
+            <hr>
+
+            <!-- 語意元素 7：aside，與主文可分離的走讀補充提醒 -->
+            <aside id="walk-aside" aria-label="走讀補充提醒">
+                <h2>補充提醒：實地走讀與預覽說明</h2>
+                <details>
+                    <summary>點此展開本機預覽與防曬提醒</summary>
+                    <p>
+                        若在本機直接以 <code>file://</code> 開啟，YouTube 播放器可能因缺少來源資訊出現錯誤 153；建議改用 HTTP 伺服器或線上網址檢查播放。
+                    </p>
+                </details>
+            </aside>
+
+            <!-- section：參考資料來源 -->
+            <section id="sources">
+                <h2>六、參考資料來源</h2>
+                <ul>
+                    <li>文字與景點背景參考：臺中市政府全球資訊網（https://www.taichung.gov.tw/）。</li>
+                    <li>景點比較與空間參考：交通部觀光署與臺中市觀光旅遊網公開資訊。</li>
+                    <li>照片與影片來源：台中公園景觀照片（taichung-park.jpg）；YouTube 影片（https://www.youtube.com/watch?v=MgXrBSpVzO8）。</li>
+                    <li>地圖來源：Google 地圖座標定位（https://maps.google.com/?q=24.144818,120.68447）。</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <!-- 語意元素 8：footer，作品資訊與回到頁首 -->
+    <footer id="site-footer">
+        <p><a href="#top">回到頁首</a></p>
+        <!-- 方法一（行內樣式第 3 處）：以 small 標示資料整理聲明與字級 -->
+        <p><small style="color: #5a6b62;">HW06_d1446655 嚴文崧｜更新日期：2026-12-22｜純 HTML + 內嵌 CSS 練習作品</small></p>
+    </footer>
+</body>
+
+</html>
